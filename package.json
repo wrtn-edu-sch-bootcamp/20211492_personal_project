@@ -1,0 +1,52 @@
+{
+  "name": "scholarflow-lens",
+  "displayName": "ScholarFlow Lens",
+  "version": "0.1.0",
+  "description": "영문 학술 자료 문맥 인식 AI 해석 도구",
+  "author": "20211492",
+  "scripts": {
+    "copy-pdf-worker": "node -e \"const fs=require('fs');const t=process.argv[1]||'dev';const d='build/chrome-mv3-'+t+'/pdf.worker.min.mjs';const s='node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs';fs.mkdirSync('build/chrome-mv3-'+t,{recursive:true});fs.copyFileSync(s,d);console.log('Copied pdf.worker to',d)\"",
+    "predev": "npm run copy-pdf-worker -- dev",
+    "dev": "plasmo dev",
+    "build": "plasmo build && npm run copy-pdf-worker -- prod",
+    "package": "plasmo package"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^4.4.168",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.280",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "autoprefixer": "^10.4.20",
+    "plasmo": "^0.90.5",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2"
+  },
+  "manifest": {
+    "host_permissions": [
+      "https://*/*",
+      "http://*/*"
+    ],
+    "permissions": [
+      "storage"
+    ],
+    "content_security_policy": {
+      "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; object-src 'self';"
+    },
+    "web_accessible_resources": [
+      {
+        "resources": [
+          "pdf.worker.min.mjs"
+        ],
+        "matches": [
+          "<all_urls>"
+        ]
+      }
+    ]
+  }
+}
